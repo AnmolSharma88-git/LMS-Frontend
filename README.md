@@ -24,13 +24,9 @@ The frontend reads `VITE_API_BASE_URL` from `.env`; `.env.example` uses `/api`. 
 
 ## Deploy to Vercel
 
-Import the `LMS-Frontend` GitHub repository as a Vite project with the project root set to this directory. Use `npm run build` and `dist` as the output directory. The rewrite in `vercel.json` sends client-side routes back to the React app.
+Import the `LMS-Frontend` GitHub repository as a Vite project with the project root set to this directory. Use `npm run build` and `dist` as the output directory. `vercel.json` proxies `/api/*` to the backend deployment and sends client-side routes back to the React app. The browser talks to its own frontend origin, so the HttpOnly authentication cookie stays same-origin and does not depend on third-party-cookie support.
 
-Set this environment variable for Production (and Preview if previews will be used):
-
-- `VITE_API_BASE_URL=https://student-management-system-snowy-pi.vercel.app/api`
-
-The backend must allow the exact deployed frontend origin in `FRONTEND_ORIGINS`. Since the frontend and API are on separate Vercel domains, configure the backend cookie with `AUTH_COOKIE_SAME_SITE=none` and `AUTH_COOKIE_SECURE=true`; production cookies must use HTTPS. The browser may still restrict cross-site cookies, so a custom same-site domain or same-origin reverse proxy is preferable for a production deployment.
+The backend must allow the exact deployed frontend origin in `FRONTEND_ORIGINS`. The frontend API base defaults to `/api`, so no production `VITE_API_BASE_URL` is needed. If the backend's Vercel domain changes, update the API rewrite destination in `vercel.json` and redeploy.
 
 ## Public and protected features
 
