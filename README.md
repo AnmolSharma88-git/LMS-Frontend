@@ -22,6 +22,16 @@ A responsive React and Vite frontend for the existing StudentSystem Express/Mong
 
 The frontend reads `VITE_API_BASE_URL` from `.env`; `.env.example` uses `/api`. Restart Vite after changing environment variables.
 
+## Deploy to Vercel
+
+Import the `LMS-Frontend` GitHub repository as a Vite project with the project root set to this directory. Use `npm run build` and `dist` as the output directory. The rewrite in `vercel.json` sends client-side routes back to the React app.
+
+Set this environment variable for Production (and Preview if previews will be used):
+
+- `VITE_API_BASE_URL=https://student-management-system-snowy-pi.vercel.app/api`
+
+The backend must allow the exact deployed frontend origin in `FRONTEND_ORIGINS`. Since the frontend and API are on separate Vercel domains, configure the backend cookie with `AUTH_COOKIE_SAME_SITE=none` and `AUTH_COOKIE_SECURE=true`; production cookies must use HTTPS. The browser may still restrict cross-site cookies, so a custom same-site domain or same-origin reverse proxy is preferable for a production deployment.
+
 ## Public and protected features
 
 - `/` is the public landing page. Guests can browse `/courses` and `/faculty`, including their public detail pages.
